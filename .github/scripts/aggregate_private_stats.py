@@ -134,21 +134,29 @@ def render_languages_svg(languages: Counter[str]) -> bytes:
     if len(languages) > 5:
         top = languages.most_common(4)
         top.append(("Other", total - sum(amount for _, amount in top)))
-    radius = 48
-    circumference = 2 * math.pi * radius
-    offset = 0.0
+    radius = 60
+    angle = -math.pi / 2
     segments = []
     legend = []
+
+    def rim_point(theta: float) -> str:
+        return f"{245 + radius * math.cos(theta):.6f} {119 + radius * math.sin(theta):.6f}"
+
     for index, (name, amount) in enumerate(top):
         fraction = amount / total
-        length = circumference * fraction
+        next_angle = angle + math.tau * fraction
         color = COLORS[index]
-        segments.append(
-            f'<circle cx="245" cy="119" r="{radius}" fill="none" stroke="{color}" '
-            f'stroke-width="24" stroke-dasharray="{length:.3f} {circumference - length:.3f}" '
-            f'stroke-dashoffset="{-offset:.3f}" transform="rotate(-90 245 119)" />'
-        )
-        offset += length
+        if len(top) > 1:
+            # A slight overlap avoids antialiasing gaps at scaled image sizes.
+            overlap = min(0.003, (next_angle - angle) / 4, (math.tau - next_angle + angle) / 4)
+            start_angle = angle - overlap
+            end_angle = next_angle + overlap
+            large_arc = int(end_angle - start_angle > math.pi)
+            segments.append(
+                f'<path d="M 245 119 L {rim_point(start_angle)} '
+                f'A {radius} {radius} 0 {large_arc} 1 {rim_point(end_angle)} Z" fill="{color}" />'
+            )
+        angle = next_angle
         y = 77 + index * 22
         legend.append(
             f'<rect x="29" y="{y - 10}" width="11" height="11" fill="{color}" />'
@@ -161,9 +169,9 @@ def render_languages_svg(languages: Counter[str]) -> bytes:
         '<g font-family="Segoe UI, Ubuntu, sans-serif">'
         '<text x="29" y="40" fill="#58A6FF" font-size="20">Project Languages</text>'
         + "".join(legend)
-        + '<circle cx="245" cy="119" r="48" fill="none" stroke="#30363D" stroke-width="24" />'
+        + f'<circle cx="245" cy="119" r="{radius}" fill="{COLORS[0]}" />'
         + "".join(segments)
-        + '<circle cx="245" cy="119" r="32" fill="#161B22" />'
+        + '<circle cx="245" cy="119" r="36" fill="#161B22" />'
         + '</g></svg>'
     )
     ET.fromstring(svg)
@@ -184,7 +192,7 @@ def main() -> None:
         args.username, args.organization, own_token, org_token
     )
     stats_path = args.output_dir / "3-stats.svg"
-    language_path = args.output_dir / "1-repos-per-language.svg"
+    language_path = args.output_dir / "project-languages.svg"
     updated_stats = update_stats_svg(stats_path, commits, contributed_repos)
     updated_languages = render_languages_svg(languages)
     stats_path.write_bytes(updated_stats)

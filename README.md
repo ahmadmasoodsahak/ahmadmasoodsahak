@@ -116,7 +116,7 @@ I am building maintainable vision pipelines that connect **data preparation, mod
 <p align="center"><sub>Repo Commits counts authored commits on the default branches of accessible personal and organization repositories. Total Contributions includes other GitHub activity. Project Languages counts each language once per repository with authored commits; Contributed to counts those repositories across personal and organization accounts. Stars, PRs, and Issues remain public-view counts.</sub></p>
 
 <p align="center">
-  <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/1-repos-per-language.svg" alt="Languages across contributed repositories" />
+  <a href="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/project-languages.svg"><img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/project-languages.svg" alt="Languages across contributed repositories" /></a>
   <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/4-productive-time.svg" alt="Ahmad's productive coding hours" />
 </p>
 
