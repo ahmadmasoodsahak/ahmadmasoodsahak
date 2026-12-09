@@ -113,10 +113,10 @@ I am building maintainable vision pipelines that connect **data preparation, mod
   <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/streak-card.svg" alt="Ahmad's contribution streak" />
 </p>
 
-<p align="center"><sub>Public Commits counts visible commit contributions across all years. Total Contributions includes other GitHub activity and, when enabled on GitHub, private contribution counts. These numbers measure different things.</sub></p>
+<p align="center"><sub>Repo Commits counts authored commits on the default branches of accessible personal and organization repositories. Total Contributions includes other GitHub activity. Project Languages counts each language once per repository with authored commits; Contributed to counts those repositories across personal and organization accounts. Stars, PRs, and Issues remain public-view counts.</sub></p>
 
 <p align="center">
-  <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/1-repos-per-language.svg" alt="Top languages by repository" />
+  <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/1-repos-per-language.svg" alt="Languages across contributed repositories" />
   <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/4-productive-time.svg" alt="Ahmad's productive coding hours" />
 </p>
 

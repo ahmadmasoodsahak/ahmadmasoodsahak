@@ -57,6 +57,12 @@ jobs:
       - name: Refresh cards that require profile-level GraphQL data
         run: python .github/scripts/fetch_stats_cards.py --username ahmadmasoodsahak --output-dir dist/stats
 
+      - name: Publish aggregate project languages and commits
+        env:
+          PROFILE_OWN_TOKEN: ${{ secrets.PROFILE_OWN_TOKEN }}
+          PROFILE_ORG_TOKEN: ${{ secrets.PROFILE_ORG_TOKEN }}
+        run: python .github/scripts/aggregate_private_stats.py --username ahmadmasoodsahak --organization AisoftYazilimAS --output-dir dist/stats
+
       - name: Generate blue and graphite contribution snakes
         uses: Platane/snk/svg-only@v3
         with:
