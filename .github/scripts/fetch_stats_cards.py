@@ -64,6 +64,22 @@ def summary_card_url(endpoint: str, username: str) -> str:
     return f"{SUMMARY_BASE_URL}/{endpoint}?{urlencode(params)}"
 
 
+def label_public_stats_card(path: Path) -> None:
+    """Make the public-only scope visible on the card itself."""
+    content = path.read_text(encoding="utf-8")
+    replacements = {
+        ">Stats</text>": ">Public Stats</text>",
+        ">Total Commits:</text>": ">Public Commits:</text>",
+    }
+    for original, replacement in replacements.items():
+        if content.count(replacement) == 1:
+            continue
+        if content.count(original) != 1:
+            raise RuntimeError(f"Unexpected stats card format: {original}")
+        content = content.replace(original, replacement, 1)
+    path.write_text(content, encoding="utf-8")
+
+
 def streak_card_url(username: str) -> str:
     params = {
         "user": username,
@@ -138,6 +154,8 @@ download_svg(
     summary_card_url("stats", args.username),
     args.output_dir / "3-stats.svg",
 )
+
+label_public_stats_card(args.output_dir / "3-stats.svg")
 download_svg(
     streak_card_url(args.username),
     args.output_dir / "streak-card.svg",

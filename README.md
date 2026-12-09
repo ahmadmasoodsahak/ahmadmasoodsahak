@@ -113,6 +113,8 @@ I am building maintainable vision pipelines that connect **data preparation, mod
   <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/streak-card.svg" alt="Ahmad's contribution streak" />
 </p>
 
+<p align="center"><sub>Public Commits counts visible commit contributions across all years. Total Contributions includes other GitHub activity and, when enabled on GitHub, private contribution counts. These numbers measure different things.</sub></p>
+
 <p align="center">
   <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/1-repos-per-language.svg" alt="Top languages by repository" />
   <img width="49%" src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/4-productive-time.svg" alt="Ahmad's productive coding hours" />
@@ -122,7 +124,7 @@ I am building maintainable vision pipelines that connect **data preparation, mod
   <img src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/0-profile-details.svg" width="100%" alt="GitHub profile details" />
 </p>
 
-<p align="center"><sub>Generated daily as static SVG files. Public repositories are included automatically; private activity is included when the workflow has a read-only private-repository token.</sub></p>
+<p align="center"><sub>Cards are refreshed daily and retain the last valid image if a data service is temporarily unavailable.</sub></p>
 
 ---
 
