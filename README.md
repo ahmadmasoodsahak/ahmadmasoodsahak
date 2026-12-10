@@ -119,8 +119,6 @@ I am building maintainable vision pipelines that connect **data preparation, mod
   <img src="https://raw.githubusercontent.com/ahmadmasoodsahak/ahmadmasoodsahak/output/stats/0-profile-details.svg" width="100%" alt="GitHub profile details" />
 </p>
 
-<p align="center"><sub>Cards are refreshed daily and retain the last valid image if a data service is temporarily unavailable.</sub></p>
-
 ---
 
 ## Contribution Activity
